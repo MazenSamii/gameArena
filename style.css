@@ -117,20 +117,33 @@ background-color: #cbfe1c;
 }
 .game-card{
   position: relative;
+  padding: 10px;
   overflow: hidden;
-  /* background-color: red; */
   img{
-    width: 100;
+  width: 100%;
+  display: block;
+  border-radius: 16px;
+  transition: .4s;
   }
+}
+.game-card::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  border: 2px solid var(--main-color);
+  border-radius: 25px;
+
+  opacity: 0;
+  transition: .3s;
+}
+.game-card:hover::before{
+  opacity: 1;
 }
 .overlay{
   position: absolute;
-  /* inset: 0; */
-  left: 10px;
-  right: 10px;
-  top: 0;
-  bottom: 0;
-
+  inset: 0;
+   border-radius: 25px;
   background: linear-gradient(
     to top,
     rgba(204, 255, 0, 0.637),
@@ -138,10 +151,7 @@ background-color: #cbfe1c;
   );
 
   transform: translateY(100%);
-  /* transition: .4s; */
-}
-.game-card:hover img{
-  border: 2px solid var(--main-color);
+  transition: .4s;
 }
 .game-card:hover .overlay{
   transform: translateY(0);
